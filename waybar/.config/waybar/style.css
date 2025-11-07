@@ -1,0 +1,226 @@
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    font-family: "Rubik", "GeistMono Nerd Font";
+}
+
+window#waybar {
+    background-color: transparent;
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+    font-weight: bold;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/*
+window#waybar.empty {
+    background-color: transparent;
+}
+window#waybar.solo {
+    background-color: #FFFFFF;
+}
+*/
+
+window#waybar.termite {
+    background-color: #3F3F3F;
+}
+
+window#waybar.chromium {
+    background-color: #000000;
+    border: none;
+}
+
+#workspaces {
+    padding-left: 1rem;
+}
+
+#workspaces button {
+    padding: 0.5rem 0.75rem;
+    background-color: transparent;
+    color: #ffffff;
+    margin: 0 2px;
+    font-weight: bold;
+    transition: all 0.2s ease-in;
+    font-size: 1rem;
+}
+
+#workspaces button.focused, #workspaces button.active  {
+    /*background-color: rgba(238, 238, 238, 0.8);*/
+    background-color: #BA687F;;
+    color: #eee;
+}
+
+#workspaces button:hover {
+    background-color: #a94d67;
+}
+
+/* #window,
+#workspaces {
+    margin: 0 4px;
+} */
+
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#battery {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+#battery.charging, #battery.plugged {
+    color: #ffffff;
+    background-color: #26A65B;
+}
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+/* Using steps() instead of linear as a timing function to limit cpu usage */
+#battery.critical:not(.charging) {
+    background-color: #f53c3c;
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#cpu {
+    background-color: #2ecc71;
+    color: #000000;
+}
+
+#network {
+    background-color: #2980b9;
+}
+
+#network.disconnected {
+    background-color: #f53c3c;
+}
+
+#pulseaudio {
+    background-color: #f1c40f;
+    color: #000000;
+}
+
+#pulseaudio.muted {
+    background-color: #90b1b1;
+    color: #2a5c45;
+}
+
+
+#custom-media {
+    background-color: #66cc99;
+    color: #2a5c45;
+    min-width: 100px;
+}
+
+#custom-media.custom-spotify {
+    background-color: #66cc99;
+}
+
+#custom-media.custom-vlc {
+    background-color: #ffa000;
+}
+
+#temperature {
+    background-color: #f0932b;
+}
+
+#temperature.critical {
+    background-color: #eb4d4b;
+}
+
+#tray {
+    background-color: #2980b9;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
+
+#idle_inhibitor {
+    background-color: #2d3436;
+}
+
+#idle_inhibitor.activated {
+    background-color: #ecf0f1;
+    color: #2d3436;
+}
+
+
+
+#custom-wlogout,
+#custom-rofi,
+#clock,
+#pulseaudio {
+    /*background-color: rgba(238, 238, 238,0.8);*/
+    background-color: #BA687F;
+    color: #eee;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background 0.2s ease-in;
+}
+
+#custom-wlogout:hover,
+#custom-rofi:hover,
+#clock:hover,
+#pulseaudio:hover,
+#custom-terminal:hover,
+#custom-browser:hover,
+#custom-filemanager:hover,
+#custom-nwgLook:hover {
+    background-color: #a94d67;
+
+}
+
+#custom-wlogout {
+    margin-right: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+#custom-terminal,
+#custom-browser,
+#custom-filemanager,
+#custom-nwgLook {
+    /* font-size: 1.3rem;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255,0.8);
+    color: #222;
+    border-radius: 8px; */
+    background-color: #BA687F;
+    color: #eee;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background 0.2s ease-in;
+}

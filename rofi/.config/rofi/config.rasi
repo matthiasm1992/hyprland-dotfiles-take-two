@@ -1,0 +1,19 @@
+//@import "~/.config/rofi/colors.rasi"
+
+configuration {
+    // General configuration options
+    font: "FiraCode 12";
+    show-icons: true;
+    icon-theme: "Papirus";
+    display-drun: "Apps";
+    display-run: "Run";
+    display-ssh: "SSH";
+    display-window: "Windows";
+    location: 0;
+    width: 50;
+    lines: 10;
+    padding: 15;
+    border-radius: 10px;
+    // Uncomment and adjust as needed
+}
+
